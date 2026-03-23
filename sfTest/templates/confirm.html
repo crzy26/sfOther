@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="titleText">Booking Confirmation</h1>
+
+<p>Your booking for <strong>{{ date }}</strong> has been confirmed.</p>
+<p>You have booked <strong>{{ amount }}</strong> tickets, totaling <strong>£{{ total_cost }}</strong>.</p>
+
+<a href="{{ url_for('bookings') }}">View your bookings</a>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+
+    <!-- Title -->
+    <h2 class="containerTitle">
+        UNITED RAILWAYS
+    </h2>
+    <p class="meta">
+        National and International Rail Authority
+    </p>
+
+    <!-- About Section -->
+    <div class="panel">
+        <h3>About</h3>
+        <p>
+            United Railways operates and maintains the primary rail network across
+            the United Kingdom, Southern Ireland, and select European corridors. 
+            The organisation is responsible for coordinating passenger and freight services, 
+            maintaining infrastructure, and ensuring reliable, cross-border rail operations.
+        </p>
+    </div>
+
+    <!-- Explore the Network Links -->
+    <div class="panel">
+        <h3>Explore the Network</h3>
+        <div class="linkGrid">
+            <a href="{{ url_for('about') }}">Network Overview</a>
+            <a href="{{ url_for('news') }}">Operational Updates</a>
+            <a href="{{ url_for('booking') }}">Passenger Access</a>
+            <a href="{{ url_for('destinations') }}">Service Regions</a>
+        </div>
+    </div>
+
+    <!-- Current Operational Status -->
+    <div class="panel">
+        <h3>Current Operational Status</h3>
+        <div class="statusCards">
+            <div class="statusCard">
+                <strong>Network Status:</strong> Operational
+            </div>
+            <div class="statusCard">
+                <strong>Regions Active:</strong> United Kingdom · Southern Ireland · European Corridors
+            </div>
+            <div class="statusCard">
+                <strong>Service Classes:</strong> Passenger · Freight · Mixed Use
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Notices -->
+    <div class="panel">
+        <h3>Recent Notices</h3>
+        <ul class="recentNotices">
+            <li>Western Corridor: Infrastructure upgrade in progress (Phase II)</li>
+            <li>London–Cork Line: Minor schedule adjustments due to track maintenance</li>
+            <li>International Services: Coordination with European partners ongoing</li>
+        </ul>
+    </div>
+
+</div>
+{% endblock %}

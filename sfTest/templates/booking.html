@@ -1,0 +1,47 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+
+
+
+<div class="container">
+    <div class="containerTitle">
+        <h2>Passenger Access</h2>
+    </div>
+    <div class="containerContent">
+        <div class="containerText">
+            Travel authorisation and fare structures vary by service classification and region of operation.        
+        </div>
+    </div>
+</div>
+
+
+<h1 class="titleText">Book Your Visit</h1>
+
+<form class="mainForm" action="{{ url_for('booking') }}" method="POST">
+    <label for="date">Choose a date:</label><br><br>
+    <input type="date" name="date" required><br><br>
+
+    <h2>Choose a ticket type</h2>
+    <label for="ticket">Adult £30</label>
+    <input type="number" name="adultT" min="1" max="10" value="0">
+    <label for="ticket">Student £20</label>
+    <input type="number" name="studentT" min="1" max="10" value="0">
+    <label for="ticket">Child £10</label>
+    <input type="number" name="childT" min="1" max="10" value="0">
+
+    <input type="submit" value="Submit">
+</form>
+
+{% if error %}
+  <p class="containerText" style="font-weight: bold;">{{ error|safe }}</p>
+{% endif %}
+
+<a class="containerText containerPosition" href="{{ url_for('bookings') }}">View your bookings</a>
+
+
+
+{% endblock %}

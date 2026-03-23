@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1 class="containerTitle">Sign Up</h1>
+
+    <p class="meta">Create your account</p>
+
+    <form class="mainForm" action="{{ url_for('signup') }}" method="POST">
+        <label for="firstName">First Name</label>
+        <input type="text" placeholder="First Name" name="firstName" required>
+
+        <label for="lastName">Last Name</label>
+        <input type="text" placeholder="Last Name" name="lastName" required>
+
+        <label for="email">Email</label>
+        <input type="email" placeholder="Email" name="email" required>
+
+        <label for="username">Username</label>
+        <input type="text" placeholder="Username" name="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" placeholder="Password" name="password" required>
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" placeholder="Confirm Password" name="confirmPassword" required>
+
+        <input type="submit" value="Sign Up">
+
+        <div style="margin-top: 12px;">
+            Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+        </div>
+    </form>
+
+    {% if error %}
+    <div class="errorMessage">
+        {{ error }}
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

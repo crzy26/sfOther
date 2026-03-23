@@ -1,0 +1,425 @@
+:root {
+    /* Background / text colors updated */
+    --bg-main: #0B1A3D;         /* deep midnight blue */
+    --panel-main: #FF9F43;      /* orange glow */
+    --ink-dark: #0D1B4C;        /* dark blue for text */
+    --accent-glow: #FFD54F;     /* bright yellow accent */
+    --nav-main: #FF6F61;        /* navbar gradient unchanged */
+}
+
+/* Fonts remain the same */
+@font-face {
+  font-family: 'Montserrat'; 
+  src: url('/static/fonts/Montserrat-VariableFont_wght.ttf') format('truetype'); 
+  font-weight: bold; 
+  font-style: normal;     
+  font-display: swap;      
+}
+
+/* Deep cityscape cyberpunk background */
+.bgc {
+    position: relative;
+    min-height: 100vh;
+    background: 
+        radial-gradient(circle at top, #2A1B4D, var(--bg-main)), /* deep purple/blue fade */
+        linear-gradient(to bottom, rgba(20, 30, 60, 0.6), rgba(20, 30, 60, 0.9)); /* subtle vertical darkness */
+}
+
+/* Neon grid overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(255, 213, 79, 0.05),
+        rgba(255, 213, 79, 0.05) 1px,
+        transparent 1px,
+        transparent 20px
+    ),
+    repeating-linear-gradient(
+        -45deg,
+        rgba(255, 213, 79, 0.05),
+        rgba(255, 213, 79, 0.05) 1px,
+        transparent 1px,
+        transparent 20px
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Optional subtle “city light” glow at bottom */
+.bgc::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 200px;
+    background: radial-gradient(ellipse at center, rgba(255, 213, 79, 0.15), transparent 60%);
+    pointer-events: none;
+}
+
+/* Navbar gradient unchanged */
+.navbar {
+    background: linear-gradient(
+        135deg,
+        #FF6F61,
+        #FF9F43
+    );
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 75px;
+    padding: 0 30px;
+    box-shadow:
+        0 8px 20px rgba(255, 149, 0, 0.25),
+        inset 0 0 0 1px rgba(255, 213, 79, 0.5);
+}
+
+/* Logo glow in yellow */
+.navbar .logo {
+    height: 110px;
+    margin: 15px;
+    filter: drop-shadow(0 0 8px var(--accent-glow));
+}
+
+/* Nav links text now dark blue, hover glow */
+.navbar .navLinks a {
+    color: var(--ink-dark);
+    text-decoration: none;
+    font-size: 20px;
+    font-family: 'Montserrat';
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 18px;
+    padding: 12px 16px;
+    position: relative;
+    transition: all 0.25s ease;
+}
+
+.navLinks a:hover {
+    color: #FFD54F; /* bright yellow on hover */
+    text-shadow: 0 0 8px var(--accent-glow);
+}
+
+.navLinks a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--accent-glow),
+        transparent
+    );
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.navLinks a:hover::after {
+    width: 90%;
+}
+
+/* Containers with warm gradient, text color now dark blue */
+/* Neon panel effect for containers */
+.container {
+    position: relative;
+    background: linear-gradient(
+        145deg,
+        #FF9F43,  /* existing warm gradient */
+        #FF6F61
+    );
+    border-radius: 22px;
+    padding: 40px;
+    max-width: 1200px;
+    width: 90%;
+    margin: 40px auto;
+    color: var(--ink-dark);
+    font-family: 'Montserrat';
+    box-shadow:
+        0 0 20px rgba(255, 213, 79, 0.6),   /* outer neon glow */
+        0 12px 30px rgba(22, 30, 84, 0.25),  /* original shadow */
+        inset 0 0 0 1px rgba(255, 213, 79, 0.4); /* inner border */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 1; /* ensures it floats over background */
+}
+
+.container:hover {
+    transform: translateY(-6px); /* slightly more hover lift */
+    box-shadow:
+        0 0 30px rgba(255, 213, 79, 0.9),
+        0 14px 35px rgba(22, 30, 84, 0.3),
+        inset 0 0 0 1px rgba(255, 213, 79, 0.4);
+}
+
+/* Optional: subtle neon border glow around text sections */
+.container .containerText {
+    line-height: 1.7;
+    color: var(--ink-dark);
+    position: relative;
+}
+
+.container .containerText::before {
+    content: "";
+    position: absolute;
+    top: -8px; bottom: -8px;
+    left: -8px; right: -8px;
+    border: 1px solid rgba(255, 213, 79, 0.3);
+    border-radius: 16px;
+    pointer-events: none;
+    box-shadow: 0 0 12px rgba(255, 213, 79, 0.4);
+    z-index: -1;
+}
+
+
+.container:hover {
+    transform: translateY(-4px);
+}
+
+/* Content layout unchanged */
+.container .containerContent {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.container .containerText {
+    line-height: 1.7;
+    color: var(--ink-dark);
+}
+
+.container .containerText a {
+    text-decoration: none;
+    color: var(--ink-dark);
+}
+
+/* Headings - uppercase with yellow glow */
+h1, h2 {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-dark);
+    text-shadow: 0 0 6px var(--accent-glow);
+}
+
+/* Meta text smaller and subtle */
+small, .meta {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    color: var(--ink-dark);
+}
+
+/* Container images stacked, subtle yellow glow */
+.container .containerImage {
+    display: flex;
+    flex-direction: column; 
+    gap: 15px;             
+    max-width: 300px; 
+    border-radius: 10px;
+}
+
+/* Neon edge glow for images inside containers */
+.container .containerImage img {
+    width: 100%;               /* keep size */
+    border-radius: 12px;
+    border: 1px solid rgba(255, 213, 79, 0.3);
+    box-shadow: 
+        0 0 16px rgba(255, 213, 79, 0.35),  /* original subtle glow */
+        0 0 24px rgba(95, 223, 255, 0.25);  /* neon cyan highlight */
+    transition: box-shadow 0.3s ease;
+}
+
+/* Hover effect intensifies neon glow */
+.container .containerImage img:hover {
+    box-shadow: 
+        0 0 24px rgba(255, 213, 79, 0.6),   /* warm neon glow */
+        0 0 32px rgba(95, 223, 255, 0.5),   /* cyan accent glow */
+        0 0 40px rgba(255, 213, 79, 0.25);
+}
+
+
+/* Map styling */
+#map {
+    height: 500px;
+    width: 500px;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 213, 79, 0.35);
+    box-shadow: 0 8px 25px rgba(255, 213, 79, 0.5);
+    filter: saturate(1.1) contrast(1.2);
+}
+
+/* Small nav meta text */
+.navMeta {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    opacity: 0.7;
+    color: var(--accent-glow);
+}
+
+
+
+
+
+/* Panels for content sections */
+.panel {
+    background: linear-gradient(145deg, #FF9F43, #FF6F61);
+    border-radius: 20px;
+    padding: 30px 25px;
+    margin-bottom: 30px;
+    color: var(--ink-dark);
+    font-family: 'Montserrat';
+    box-shadow:
+        0 0 20px rgba(255, 213, 79, 0.5),
+        inset 0 0 0 1px rgba(255, 213, 79, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.panel:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 0 30px rgba(255, 213, 79, 0.8),
+        inset 0 0 0 1px rgba(255, 213, 79, 0.4);
+}
+
+/* Link grid for network exploration */
+.linkGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-top: 10px;
+}
+
+.linkGrid a {
+    display: block;
+    padding: 14px 16px;
+    background: rgba(255, 159, 67, 0.12);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 213, 79, 0.3);
+    text-align: center;
+    color: var(--ink-dark);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.linkGrid a:hover {
+    background: rgba(255, 213, 79, 0.2);
+    box-shadow: 0 0 18px var(--accent-glow);
+}
+
+/* Operational status cards */
+.statusCards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.statusCard {
+    flex: 1 1 220px;
+    padding: 16px 18px;
+    background: rgba(255, 159, 67, 0.12);
+    border-radius: 14px;
+    box-shadow: 0 0 12px rgba(255, 213, 79, 0.4);
+    color: var(--ink-dark);
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.statusCard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px var(--accent-glow);
+}
+
+/* Recent Notices list style */
+.recentNotices {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 10px;
+}
+
+.recentNotices li {
+    margin: 10px 0;
+    padding: 12px 15px;
+    background: rgba(255, 213, 79, 0.08);
+    border-left: 4px solid var(--accent-glow);
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.recentNotices li:hover {
+    background: rgba(255, 213, 79, 0.15);
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+
+
+
+/* Form styling */
+/* Form styling for signup/login */
+.mainForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+input[type="text"], input[type="email"], input[type="password"], input[type="number"]:focus {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(22, 30, 84, 0.3);
+    background: rgba(22, 30, 84, 0.05);
+    color: var(--ink-dark);
+    font-size: 16px;
+    transition: box-shadow 0.3s ease;
+}
+
+input[type="submit"] {
+    background-color: var(--accent-glow);
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="submit"]:hover {
+    background-color: #FFD54F;
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* Focused input fields with glow */
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="number"]:focus {
+    outline: none;
+    border: 1px solid var(--accent-glow);
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+input[type="text"]:hover, input[type="email"]:hover, input[type="password"]:hover, input[type="number"]:hover {
+    background-color: rgba(22, 30, 84, 0.1); /* Slightly darker background on hover */
+}
+
+
+/* Form labels */
+label {
+    color: var(--ink-dark);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Error messages */
+.errorMessage {
+    color: red;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+

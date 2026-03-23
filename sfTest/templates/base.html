@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document</title>
+    <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/UrLogo1.png') }}">
+
+    <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""/>
+
+
+</head>
+
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  crossorigin=""
+></script>
+
+
+<body class="bgc">
+
+
+    <script src=”https://unpkg.com/leaflet@1.6.0/dist/leaflet.js" integrity=”sha512-gZwIG9x3wUXg2hdXF6+rVkLF/0Vi9U8D2Ntg4Ga5I5BZpVkVxlJWbSQtXPSiUTtC0TjtGOmxa1AJPuV0CPthew==” crossorigin=””></script>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='images/UrLogo1.png') }}" alt="Logo" class="logo" />
+        </a>
+        <div class="navLinks">
+            <a href="{{ url_for('about') }}">Network Overview</a>
+            <a href="{{ url_for('news') }}">Operational Updates</a>
+            <a href="{{ url_for('booking') }}">Passenger Access</a>
+            <a href="{{ url_for('destinations')}}">Service Regions</a>
+            {% if 'username' in session %}
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>
+
+<div class="navMeta">UNITED RAILWAYS · NETWORK STATUS: OPERATIONAL</div>
+
+<div class="navMeta">
+    <p>
+        <strong>Network Status:</strong> Operational &nbsp; | &nbsp;
+        <strong>AI Monitoring:</strong> Online · Traffic Flow Stable &nbsp; | &nbsp;
+        <strong>Active Regions:</strong> United Kingdom · Southern Ireland · European Corridors &nbsp; | &nbsp;
+        <strong>Alerts:</strong> Cork–Limerick Phase II Upgrade · Minor Delays on London–Cork Line
+    </p>
+</div>

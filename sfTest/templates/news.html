@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+    <div class="containerTitle">
+        <h2>Next-Generation Trains Coming Online</h2>
+    </div>
+    <div class="containerContent">
+        <div class="containerText">
+            <p>
+                United Railways is preparing to deploy its newest fleet of high-speed, energy-efficient trains. These advanced units feature AI-assisted control systems, improved passenger comfort, and enhanced safety protocols.
+            </p>
+            <p>
+                Several of these units have already completed testing, with full deployment expected across major corridors in the coming months. Passengers can anticipate smoother journeys and faster travel times.
+            </p>
+        </div>
+        <div class="containerImage">
+            <img src="{{ url_for('static', filename='images/manyTrains.jpg') }}" alt="Multiple new futuristic trains lined up for deployment">
+            <img src="{{ url_for('static', filename='images/train1.jpg')}}" alt="Close-up of a next-generation train ready for service">
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="containerTitle">
+        <h2>Western Corridor: Infrastructure Upgrade</h2>
+    </div>
+    <div class="containerContent"> 
+        <div class="containerText">
+            Ongoing infrastructure upgrades along the Cork–Limerick route have entered Phase II. Several tunnels and track segments are being reinforced following previous wear-and-tear and minor incidents.
+            Temporary timetable adjustments may be in effect while crews complete structural and signaling improvements.
+        </div>
+        <div class="containerImage">
+            <img src="{{ url_for('static', filename='images/trainTunnel.jpg') }}" alt="Track maintenance and reconstruction inside a tunnel">
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="containerTitle">
+        <h2>Robotic Track Maintenance</h2>
+    </div>
+    <div class="containerContent"> 
+        <div class="containerText">
+            Autonomous, non-sentient maintenance robots continue to assist with track inspections, repairs, and cleaning. Following the prohibition of sentient androids, all robotics used on the network are strictly task-oriented and monitored remotely.
+            These systems allow for faster maintenance cycles while minimizing human exposure to hazardous conditions.
+        </div>
+        <div class="containerImage">
+            <img src="{{ url_for('static', filename='images/trainRobot.jpg') }}" alt="Autonomous robot performing track maintenance">
+        </div>
+    </div>
+</div>
+
+{% endblock %}

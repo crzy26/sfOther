@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+    <div class="containerTitle">
+        <h2>Service Regions</h2>
+    </div>
+    <div class="containerContent">
+<div class="container">
+    <div class="containerTitle">
+        <h2>Active Service Regions</h2>
+    </div>
+    <div class="containerContent">
+        <div class="containerText">
+            United Railways maintains passenger, freight, and mixed-use services across the following regions:
+        </div>
+
+        <ul class="regionList" style="list-style: none; padding: 0; margin-top: 1em;">
+            <li style="margin-bottom: 0.5em;">
+                <strong>United Kingdom</strong> – London, Birmingham, Manchester, Edinburgh (Passenger · Freight · Mixed Use)
+            </li>
+            <li style="margin-bottom: 0.5em;">
+                <strong>Southern Ireland</strong> – Dublin, Cork, Limerick (Passenger · Freight)
+            </li>
+            <li style="margin-bottom: 0.5em;">
+                <strong>European Corridors</strong> – Paris, Brussels, Amsterdam (Freight · Passenger via AI-coordinated international lines)
+            </li>
+        </ul>
+    </div>
+</div>
+
+        
+
+        <!-- Map Container -->
+        <div id="map" style="width: 100%; height: 600px; border: 2px solid #0ff; box-shadow: 0 0 20px #0ff; border-radius: 5px;"></div>
+    </div>
+</div>
+
+<!-- Leaflet Map Script -->
+<script>
+    // Map image bounds
+    const bounds = [[0, 0], [971, 975]];
+
+    // Initialize map with simple CRS
+    const map = L.map('map', {
+        crs: L.CRS.Simple,
+        minZoom: -1,
+        maxZoom: 1,
+        zoomDelta: 0.5,
+        zoomSnap: 0.5
+    });
+
+    // Add the map image overlay
+    const image = L.imageOverlay(
+        "{{ url_for('static', filename='images/mapUk.jpg') }}",
+        bounds
+    ).addTo(map);
+
+    // Center map
+    map.setView([487.5, 487.5], -1);
+    map.setMaxBounds(bounds);
+
+    // Neon-style hubs
+    const hubs = [
+        { name: "London Hub", coords: [200, 850] },
+        { name: "Dublin Terminal", coords: [700, 200] },
+        { name: "Cork Station", coords: [600, 350] },
+        { name: "Limerick Depot", coords: [500, 300] }
+    ];
+
+    hubs.forEach(hub => {
+        L.circleMarker(hub.coords, {
+            radius: 8,
+            color: '#0ff',
+            fillColor: '#0ff',
+            fillOpacity: 0.8,
+            weight: 2
+        }).addTo(map)
+          .bindPopup(`<strong>${hub.name}</strong>`);
+    });
+
+    // Animated active service corridors
+    const corridors = [
+        { path: [[200, 850], [500, 300], [600, 350]], color: '#f0f' },
+        { path: [[700, 200], [500, 300]], color: '#ff0' }
+    ];
+
+    corridors.forEach(corridor => {
+        const line = L.polyline(corridor.path, {
+            color: corridor.color,
+            weight: 4,
+            opacity: 0.8,
+            dashArray: '10, 10',
+            dashOffset: '0'
+        }).addTo(map);
+
+        // Animate dash offset
+        let offset = 0;
+        setInterval(() => {
+            offset -= 1;
+            line.setStyle({ dashOffset: offset });
+        }, 50);
+    });
+</script>
+
+{% endblock %}
